@@ -36,7 +36,10 @@ import { runOperation } from "@moritzbrantner/nlp-stack-wasm/text-index-wasm";
 | `@moritzbrantner/nlp-stack-wasm/text-index-wasm` | nlp-stack `packages/text-index-wasm` |
 
 Both are those of the pinned nlp-stack commit. The `.wasm` bytes are inlined into the JS modules,
-so browser bundlers need no extra asset handling.
+so browser bundlers need no extra asset handling. Both subpaths use the same generated loader.
+It decodes directly into a byte array with `Uint8Array.fromBase64` when available and copies
+the bytes from `atob` on older runtimes. The generated JavaScript records only the upstream
+commit. Local checkout details stay in `pkg/SOURCE`.
 
 ## Pin and update flow
 
